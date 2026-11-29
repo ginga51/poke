@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex Complet de Hisui — Les 242 Pokémon (Légendes Pokémon : Arceus)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            hisui: ['Cinzel', 'serif'],
+          },
+          colors: {
+            slatehisui: {
+              950: '#0d1117',
+              900: '#131922',
+              850: '#18202c',
+              800: '#1f2937',
+              700: '#2d3a4b',
+            },
+            hisui: {
+              gold: '#d4a853',
+              goldlight: '#f0cf85',
+              red: '#c94a3d',
+              cyan: '#38bdf8',
+              emerald: '#10b981',
+              violet: '#a855f7'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Thème sombre ardoise & parchemin ancien inspiré de Hisui */
+    body {
+      background-color: #0d1117;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(212, 168, 83, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.05) 0%, transparent 45%),
+        radial-gradient(#243040 0.85px, transparent 0.85px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+      color: #e6edf3;
+    }
+
+    .hisui-card {
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .hisui-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(212, 168, 83, 0.45);
+      border-color: #d4a853;
+    }
+
+    /* Barre de défilement sombre */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #131922;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4a853;
+    }
+
+    /* Animation modale */
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-hisui-gold/30 selection:text-hisui-goldlight">
+
+  <!-- En-tête principal style Carnet du Corps des Chercheurs -->
+  <header class="bg-slatehisui-900/95 backdrop-blur-md text-slate-100 border-b-2 border-hisui-gold/70 shadow-xl sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <!-- Emblème Poké Ball ancienne stylisée en SVG -->
+          <div class="w-11 h-11 rounded-full bg-gradient-to-br from-hisui-red to-red-900 border-2 border-hisui-gold flex items-center justify-center shadow-lg shrink-0">
+            <svg class="w-7 h-7 text-amber-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h6m6 0h6" />
+              <circle cx="12" cy="12" r="3" fill="#d4a853" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-hisui text-xl sm:text-2xl font-bold tracking-wide text-amber-50">
+                Pokédex Complet de Hisui
+              </h1>
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-hisui-gold/15 text-hisui-goldlight border border-hisui-gold/40">
+                242 Espèces Officielles
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+              Guide intégral de <em class="text-hisui-goldlight not-italic font-medium">Légendes Pokémon : Arceus</em> — incluant Darkrai (#241) &amp; Shaymin (#242)
+            </p>
+          </div>
+        </div>
+
+        <!-- Compteur de progression de capture -->
+        <div class="flex items-center justify-between md:justify-end gap-4 bg-slatehisui-850 px-4 py-2.5 rounded-xl border border-slate-700/80 shadow-inner">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs text-slate-300 uppercase tracking-wider font-semibold">
+              <span>Progression</span>
+              <span id="progress-percent" class="text-hisui-goldlight font-bold">0%</span>
+            </div>
+            <div class="w-36 sm:w-44 h-2.5 bg-slatehisui-950 rounded-full overflow-hidden mt-1.5 border border-slate-700">
+              <div id="progress-bar" class="h-full bg-gradient-to-r from-hisui-red via-hisui-gold to-hisui-emerald transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="text-right">
+            <span id="caught-count" class="text-lg sm:text-xl font-bold text-hisui-goldlight">0</span>
+            <span class="text-xs sm:text-sm text-slate-400 font-medium">/ 242</span>
+            <div class="text-[11px] text-slate-400">Attrapés</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Panneau de Recherche et Filtres -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+    <div class="bg-slatehisui-900/90 backdrop-blur-sm rounded-2xl p-4 sm:p-5 shadow-lg border border-slate-700/80">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+        
+        <!-- Champ de recherche -->
+        <div class="sm:col-span-2 lg:col-span-4 relative">
+          <label for="search-input" class="block text-xs font-semibold text-hisui-goldlight uppercase tracking-wider mb-1.5">Rechercher</label>
+          <div class="relative">
+            <input type="text" id="search-input" placeholder="Nom français, n° Hisui (ex: 241), atout..." 
+              class="w-full pl-9 pr-8 py-2.5 bg-slatehisui-950 border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-hisui-gold focus:border-hisui-gold transition">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <button id="clear-search" class="hidden absolute right-2.5 top-2.5 text-slate-400 hover:text-hisui-red p-0.5" title="Effacer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtre Type -->
+        <div class="lg:col-span-2">
+          <label for="type-filter" class="block text-xs font-semibold text-hisui-goldlight uppercase tracking-wider mb-1.5">Type</label>
+          <select id="type-filter" class="w-full py-2.5 px-3 bg-slatehisui-950 border border-slate-700 rounded-xl text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-hisui-gold">
+            <option value="all">Tous les types</option>
+          </select>
+        </div>
+
+        <!-- Filtre Zone / Catégorie spéciale -->
+        <div class="lg:col-span-3">
+          <label for="zone-filter" class="block text-xs font-semibold text-hisui-goldlight uppercase tracking-wider mb-1.5">Zone / Catégorie</label>
+          <select id="zone-filter" class="w-full py-2.5 px-3 bg-slatehisui-950 border border-slate-700 rounded-xl text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-hisui-gold">
+            <option value="all">Toutes les zones &amp; catégories</option>
+            <option value="Bonus Sauvegarde">★ Bonus Sauvegarde (Darkrai &amp; Shaymin)</option>
+            <option value="Formes de Hisui">✦ Formes Régionales &amp; Évolutions de Hisui</option>
+            <option value="Plaines Obsidiennes">Plaines Obsidiennes</option>
+            <option value="Marais Carmin">Marais Carmin</option>
+            <option value="Côte Lazuli">Côte Lazuli</option>
+            <option value="Contrefort Couronné">Contrefort Couronné</option>
+            <option value="Terres Immaculées">Terres Immaculées</option>
+            <option value="Distorsion Spatio-Temporelle">Distorsions Spatio-Temporelles</option>
+            <option value="Évolution uniquement">Évolution uniquement</option>
+            <option value="Quête / Légendaire">Quêtes &amp; Légendaires</option>
+          </select>
+        </div>
+
+        <!-- Filtre Statut & Tri -->
+        <div class="sm:col-span-2 lg:col-span-3 grid grid-cols-2 gap-2">
+          <div>
+            <label for="status-filter" class="block text-xs font-semibold text-hisui-goldlight uppercase tracking-wider mb-1.5">Statut</label>
+            <select id="status-filter" class="w-full py-2.5 px-2.5 bg-slatehisui-950 border border-slate-700 rounded-xl text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-hisui-gold">
+              <option value="all">Tous (242)</option>
+              <option value="caught">Attrapés</option>
+              <option value="missing">Manquants</option>
+            </select>
+          </div>
+          <div>
+            <label for="sort-select" class="block text-xs font-semibold text-hisui-goldlight uppercase tracking-wider mb-1.5">Trier par</label>
+            <select id="sort-select" class="w-full py-2.5 px-2.5 bg-slatehisui-950 border border-slate-700 rounded-xl text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-hisui-gold">
+              <option value="hisui">N° Hisui</option>
+              <option value="name">Nom (A-Z)</option>
+              <option value="bst">Total Stats</option>
+              <option value="atk">Attaque</option>
+              <option value="spa">Atq. Spé.</option>
+              <option value="spe">Vitesse</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barre d'informations secondaires et actions rapides -->
+      <div class="mt-3.5 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-hisui-cyan"></span>
+          <span>Affichage de <strong id="results-count" class="text-slate-100">242</strong> Pokémon</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <button id="reset-filters-btn" class="text-hisui-cyan hover:text-hisui-goldlight font-medium underline underline-offset-2 transition">
+            Réinitialiser les filtres
+          </button>
+          <button id="reset-progress-btn" class="text-slate-400 hover:text-hisui-red font-medium transition">
+            Effacer mes captures
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grille Principale du Pokédex -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow">
+    <!-- Écran de chargement initial PokéAPI -->
+    <div id="loading-state" class="bg-slatehisui-900 rounded-2xl p-8 border border-hisui-gold/50 shadow-xl text-center max-w-xl mx-auto my-8">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-hisui-gold/10 border-2 border-hisui-gold flex items-center justify-center animate-pulse">
+        <svg class="w-8 h-8 text-hisui-goldlight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h6m6 0h6"/>
+          <circle cx="12" cy="12" r="3" fill="#d4a853"/>
+        </svg>
+      </div>
+      <h2 class="font-hisui text-lg sm:text-xl font-bold text-amber-50">Synchronisation des 242 espèces de Hisui…</h2>
+      <p id="loading-detail" class="text-xs sm:text-sm text-slate-300 mt-1.5">
+        Récupération des noms français officiels, formes régionales, artworks HD et statistiques via PokéAPI…
+      </p>
+      <div class="w-full h-3 bg-slatehisui-950 rounded-full overflow-hidden mt-4 border border-slate-700">
+        <div id="loading-bar" class="h-full bg-gradient-to-r from-hisui-red via-hisui-gold to-hisui-emerald transition-all duration-200" style="width: 3%"></div>
+      </div>
+      <div id="loading-counter" class="text-xs font-bold text-hisui-cyan mt-2">0 / 242 espèces synchronisées</div>
+    </div>
+
+    <!-- Message d'erreur réseau éventuel -->
+    <div id="error-state" class="hidden text-center py-12 px-6 bg-slatehisui-900 rounded-2xl border border-hisui-red shadow-lg max-w-lg mx-auto my-8">
+      <h3 class="font-hisui text-lg font-bold text-hisui-red">Impossible de joindre PokéAPI</h3>
+      <p id="error-message" class="text-sm text-slate-300 mt-2">Vérifiez votre connexion internet afin de télécharger les données officielles du Pokédex de Hisui.</p>
+      <button id="retry-fetch-btn" class="mt-4 px-5 py-2.5 bg-hisui-red text-white text-sm font-semibold rounded-xl hover:bg-red-700 transition shadow">
+        Réessayer la synchronisation
+      </button>
+    </div>
+
+    <!-- Grille des cartes Pokémon -->
+    <div id="pokedex-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+      <!-- Injecté dynamiquement -->
+    </div>
+
+    <!-- État vide si aucun résultat -->
+    <div id="empty-state" class="hidden text-center py-16 bg-slatehisui-900 rounded-2xl border border-slate-700 shadow-lg">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slatehisui-800 flex items-center justify-center text-slate-400">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+      </div>
+      <h3 class="font-hisui text-lg font-bold text-amber-50">Aucun Pokémon trouvé à Hisui</h3>
+      <p class="text-sm text-slate-400 mt-1 max-w-md mx-auto">Essayez de modifier vos critères de recherche ou de réinitialiser les filtres actifs.</p>
+      <button id="empty-reset-btn" class="mt-4 px-4 py-2 bg-hisui-gold text-slatehisui-950 text-sm font-bold rounded-xl hover:bg-hisui-goldlight transition shadow">
+        Afficher les 242 Pokémon
+      </button>
+    </div>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="bg-slatehisui-900 text-slate-400 border-t border-slate-800 py-6 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>
+        <strong class="text-hisui-goldlight font-hisui">Pokédex Complet de Hisui</strong> — Répertoire intégral des 242 espèces (#001 à #242, incluant Darkrai &amp; Shaymin).
+      </p>
+      <div class="flex items-center gap-4">
+        <button id="refresh-cache-btn" class="text-hisui-cyan hover:underline font-medium">Actualiser les données API</button>
+        <span class="text-slate-500">Données &amp; artworks : PokéAPI</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fenêtre Modale de Détails du Pokémon -->
+  <div id="pokemon-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/75 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true">
+    <div id="modal-content" class="bg-slatehisui-900 w-full max-w-3xl rounded-2xl border-2 border-hisui-gold/80 shadow-2xl overflow-hidden modal-animate my-auto text-slate-100">
+      <!-- Contenu injecté dynamiquement -->
+    </div>
+  </div>
+
+  <!-- Boîte de confirmation personnalisée (sans confirm() natif) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs p-4 flex items-center justify-center">
+    <div class="bg-slatehisui-900 max-w-sm w-full rounded-2xl border border-hisui-red p-5 shadow-2xl modal-animate">
+      <h3 class="font-hisui text-lg font-bold text-amber-50">Réinitialiser la progression ?</h3>
+      <p class="text-sm text-slate-300 mt-2">Voulez-vous vraiment décocher tous les Pokémon marqués comme attrapés ? Cette action est irréversible.</p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button id="cancel-confirm-btn" class="px-4 py-2 rounded-xl text-sm font-medium bg-slatehisui-800 text-slate-200 hover:bg-slate-700 transition">Annuler</button>
+        <button id="accept-confirm-btn" class="px-4 py-2 rounded-xl text-sm font-medium bg-hisui-red text-white hover:bg-red-700 transition">Tout effacer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Couleurs officielles des 18 types Pokémon adaptées au thème sombre
+     */
+    const TYPE_COLORS = {
+      'Plante':   { bg: '#2e8b22', text: '#ffffff', tint: 'rgba(63, 161, 41, 0.16)' },
+      'Feu':      { bg: '#dc2626', text: '#ffffff', tint: 'rgba(230, 40, 41, 0.16)' },
+      'Eau':      { bg: '#2563eb', text: '#ffffff', tint: 'rgba(41, 128, 239, 0.16)' },
+      'Électrik': { bg: '#eab308', text: '#0f172a', tint: 'rgba(250, 192, 0, 0.15)' },
+      'Glace':    { bg: '#06b6d4', text: '#0f172a', tint: 'rgba(61, 206, 243, 0.16)' },
+      'Combat':   { bg: '#ea580c', text: '#ffffff', tint: 'rgba(255, 128, 0, 0.16)' },
+      'Poison':   { bg: '#9333ea', text: '#ffffff', tint: 'rgba(145, 65, 203, 0.16)' },
+      'Sol':      { bg: '#a16207', text: '#ffffff', tint: 'rgba(145, 81, 33, 0.18)' },
+      'Vol':      { bg: '#60a5fa', text: '#0f172a', tint: 'rgba(129, 185, 239, 0.15)' },
+      'Psy':      { bg: '#e11d48', text: '#ffffff', tint: 'rgba(239, 65, 121, 0.16)' },
+      'Insecte':  { bg: '#65a30d', text: '#ffffff', tint: 'rgba(145, 161, 25, 0.16)' },
+      'Roche':    { bg: '#8c835a', text: '#ffffff', tint: 'rgba(175, 169, 129, 0.16)' },
+      'Spectre':  { bg: '#6b21a8', text: '#ffffff', tint: 'rgba(112, 65, 112, 0.18)' },
+      'Dragon':   { bg: '#4f46e5', text: '#ffffff', tint: 'rgba(80, 96, 225, 0.16)' },
+      'Ténèbres': { bg: '#4b3b3c', text: '#f8fafc', tint: 'rgba(98, 77, 78, 0.22)' },
+      'Acier':    { bg: '#475569', text: '#f8fafc', tint: 'rgba(96, 161, 184, 0.16)' },
+      'Fée':      { bg: '#d946ef', text: '#ffffff', tint: 'rgba(239, 112, 239, 0.15)' },
+      'Normal':   { bg: '#64748b', text: '#ffffff', tint: 'rgba(159, 161, 159, 0.15)' }
+    };
+
+    /**
+     * Traduction des identifiants de types PokéAPI vers le français
+     */
+    const API_TYPE_TO_FR = {
+      grass: 'Plante',
+      fire: 'Feu',
+      water: 'Eau',
+      electric: 'Électrik',
+      ice: 'Glace',
+      fighting: 'Combat',
+      poison: 'Poison',
+      ground: 'Sol',
+      flying: 'Vol',
+      psychic: 'Psy',
+      bug: 'Insecte',
+      rock: 'Roche',
+      ghost: 'Spectre',
+      dragon: 'Dragon',
+      dark: 'Ténèbres',
+      steel: 'Acier',
+      fairy: 'Fée',
+      normal: 'Normal'
+    };
+
+    /**
+     * Table complète des affinités de types
+     */
+    const TYPE_CHART = {
+      'Normal':   { 'Roche': 0.5, 'Spectre': 0, 'Acier': 0.5 },
+      'Feu':      { 'Feu': 0.5, 'Eau': 0.5, 'Plante': 2, 'Glace': 2, 'Insecte': 2, 'Roche': 0.5, 'Dragon': 0.5, 'Acier': 2 },
+      'Eau':      { 'Feu': 2, 'Eau': 0.5, 'Plante': 0.5, 'Sol': 2, 'Roche': 2, 'Dragon': 0.5 },
+      'Électrik': { 'Eau': 2, 'Électrik': 0.5, 'Plante': 0.5, 'Sol': 0, 'Vol': 2, 'Dragon': 0.5 },
+      'Plante':   { 'Feu': 0.5, 'Eau': 2, 'Plante': 0.5, 'Poison': 0.5, 'Sol': 2, 'Vol': 0.5, 'Insecte': 0.5, 'Roche': 2, 'Dragon': 0.5, 'Acier': 0.5 },
+      'Glace':    { 'Feu': 0.5, 'Eau': 0.5, 'Plante': 2, 'Glace': 0.5, 'Sol': 2, 'Vol': 2, 'Dragon': 2, 'Acier': 0.5 },
+      'Combat':   { 'Normal': 2, 'Glace': 2, 'Poison': 0.5, 'Vol': 0.5, 'Psy': 0.5, 'Insecte': 0.5, 'Roche': 2, 'Spectre': 0, 'Ténèbres': 2, 'Acier': 2, 'Fée': 0.5 },
+      'Poison':   { 'Plante': 2, 'Poison': 0.5, 'Sol': 0.5, 'Roche': 0.5, 'Spectre': 0.5, 'Acier': 0, 'Fée': 2 },
+      'Sol':      { 'Feu': 2, 'Électrik': 2, 'Plante': 0.5, 'Poison': 2, 'Vol': 0, 'Insecte': 0.5, 'Roche': 2, 'Acier': 2 },
+      'Vol':      { 'Électrik': 0.5, 'Plante': 2, 'Combat': 2, 'Insecte': 2, 'Roche': 0.5, 'Acier': 0.5 },
+      'Psy':      { 'Combat': 2, 'Poison': 2, 'Psy': 0.5, 'Ténèbres': 0, 'Acier': 0.5 },
+      'Insecte':  { 'Feu': 0.5, 'Plante': 2, 'Combat': 0.5, 'Poison': 0.5, 'Vol': 0.5, 'Psy': 2, 'Spectre': 0.5, 'Ténèbres': 2, 'Acier': 0.5, 'Fée': 0.5 },
+      'Roche':    { 'Feu': 2, 'Glace': 2, 'Combat': 0.5, 'Sol': 0.5, 'Vol': 2, 'Insecte': 2, 'Acier': 0.5 },
+      'Spectre':  { 'Normal': 0, 'Psy': 2, 'Spectre': 2, 'Ténèbres': 0.5 },
+      'Dragon':   { 'Dragon': 2, 'Acier': 0.5, 'Fée': 0 },
+      'Ténèbres': { 'Combat': 0.5, 'Psy': 2, 'Spectre': 2, 'Ténèbres': 0.5, 'Fée': 0.5 },
+      'Acier':    { 'Feu': 0.5, 'Eau': 0.5, 'Électrik': 0.5, 'Glace': 2, 'Roche': 2, 'Acier': 0.5, 'Fée': 2 },
+      'Fée':      { 'Feu': 0.5, 'Combat': 2, 'Poison': 0.5, 'Dragon': 2, 'Ténèbres': 2, 'Acier': 0.5 }
+    };
+
+    /**
+     * Variétés exactes présentes dans Légendes Pokémon : Arceus pour PokéAPI
+     * Inclut toutes les formes régionales de Hisui, Bargantua Motif Blanc, et formes de base pour Shaymin/Darkrai
+     */
+    const HISUI_SPECIAL_VARIETIES = {
+      'decidueye': 'decidueye-hisui',
+      'typhlosion': 'typhlosion-hisui',
+      'samurott': 'samurott-hisui',
+      'qwilfish': 'qwilfish-hisui',
+      'growlithe': 'growlithe-hisui',
+      'arcanine': 'arcanine-hisui',
+      'sliggoo': 'sliggoo-hisui',
+      'goodra': 'goodra-hisui',
+      'basculin': 'basculin-white-striped',
+      'voltorb': 'voltorb-hisui',
+      'electrode': 'electrode-hisui',
+      'sneasel': 'sneasel-hisui',
+      'avalugg': 'avalugg-hisui',
+      'lilligant': 'lilligant-hisui',
+      'zorua': 'zorua-hisui',
+      'zoroark': 'zoroark-hisui',
+      'braviary': 'braviary-hisui',
+      'shaymin': 'shaymin-land',
+      'darkrai': 'darkrai'
+    };
+
+    /**
+     * Espèces exclusives à Hisui (formes régionales + nouvelles évolutions/légendaires de la 8G Hisui)
+     */
+    const HISUI_EXCLUSIVE_SLUGS = new Set([
+      'decidueye', 'typhlosion', 'samurott', 'wyrdeer', 'kleavor',
+      'qwilfish', 'overqwil', 'growlithe', 'arcanine', 'ursaluna',
+      'sliggoo', 'goodra', 'basculin', 'basculegion', 'voltorb',
+      'electrode', 'sneasel', 'sneasler', 'avalugg', 'lilligant',
+      'zorua', 'zoroark', 'braviary', 'enamorus'
+    ]);
+
+    /**
+     * Référentiel précis des zones et conditions d'obtention dans Légendes Pokémon : Arceus
+     * Indexé par numéro officiel du Pokédex de Hisui (#1 à #242)
+     */
+    const HISUI_LOCATIONS_BY_ENTRY = {
+      1:   { zone: "Contrefort Couronné", obtain: "Starter de départ (Prof. Lavande) ou Distorsion Spatio-Temporelle (Contrefort Couronné)." },
+      2:   { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution de Brindibou (Niv. 17) ou Distorsion Spatio-Temporelle (Contrefort Couronné)." },
+      3:   { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution d'Efflèche (Niv. 36) ou Distorsion Spatio-Temporelle (Contrefort Couronné). Attaque signature : Triple Flèche." },
+      4:   { zone: "Marais Carmin", obtain: "Starter de départ (Prof. Lavande) ou Distorsion Spatio-Temporelle (Marais Carmin)." },
+      5:   { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution d'Héricendre (Niv. 17) ou Distorsion Spatio-Temporelle (Marais Carmin)." },
+      6:   { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution de Feurisson (Niv. 36) ou Distorsion Spatio-Temporelle (Marais Carmin). Attaque signature : Cortège Funèbre." },
+      7:   { zone: "Terres Immaculées", obtain: "Starter de départ (Prof. Lavande) ou Distorsion Spatio-Temporelle (Terres Immaculées)." },
+      8:   { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution de Moustillon (Niv. 17) ou Distorsion Spatio-Temporelle (Terres Immaculées)." },
+      9:   { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution de Mateloutre (Niv. 36) ou Distorsion Spatio-Temporelle (Terres Immaculées). Attaque signature : Vagues à Lames." },
+      10:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes, Marais Carmin, Côte Lazuli." },
+      11:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes, Marais Carmin) ou évolution de Keunotor (Niv. 15)." },
+      12:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes, Côte Lazuli." },
+      13:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes, Côte Lazuli) ou évolution d'Étourmi (Niv. 14)." },
+      14:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes - Baron, Côte Lazuli) ou évolution d'Étourvol (Niv. 34)." },
+      15:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes, Contrefort Couronné." },
+      16:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes, Contrefort Couronné) ou évolution de Lixy (Niv. 15)." },
+      17:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes - Baron, Contrefort Couronné) ou évolution de Luxio (Niv. 30)." },
+      18:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes." },
+      19:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes) ou évolution de Chenipotte (Niv. 7)." },
+      20:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes, Côte Lazuli) ou évolution d'Armulys (Niv. 10)." },
+      21:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes) ou évolution de Chenipotte (Niv. 7)." },
+      22:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes de nuit, Côte Lazuli) ou évolution de Blindalys (Niv. 10)." },
+      23:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes (Plaine Galopante). Chromatique garanti via quête secondaire." },
+      24:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes - Baron fixe) ou évolution de Ponyta (Niv. 40)." },
+      25:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes (Plaine Galopante), Côte Lazuli, Terres Immaculées, Distorsions." },
+      26:  { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution d'Évoli (Pierre Eau) ou Distorsion Spatio-Temporelle." },
+      27:  { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution d'Évoli (Pierre Foudre) ou Distorsion Spatio-Temporelle." },
+      28:  { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution d'Évoli (Pierre Feu) ou Distorsion Spatio-Temporelle." },
+      29:  { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution d'Évoli (Bonheur élevé le jour, sans attaque Fée) ou Distorsion." },
+      30:  { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution d'Évoli (Bonheur élevé la nuit, sans attaque Fée) ou Distorsion." },
+      31:  { zone: "Évolution uniquement", obtain: "Évolution d'Évoli (Pierre Plante ou près du Rocher Moussu des Plaines Obsidiennes)." },
+      32:  { zone: "Évolution uniquement", obtain: "Évolution d'Évoli (Pierre Glace ou près du Rocher Glacé des Terres Immaculées)." },
+      33:  { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution d'Évoli (Bonheur élevé + capacité Fée apprise) ou Distorsion." },
+      34:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : de nuit dans toutes les régions." },
+      35:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (de nuit dans toutes les régions) ou évolution de Nosferapti (Niv. 22)." },
+      36:  { zone: "Contrefort Couronné", obtain: "Sauvage (Contrefort Couronné - Grotte des Égarés) ou évolution de Nosferalto (Bonheur)." },
+      37:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes, Marais Carmin." },
+      38:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes - Baron, Marais Carmin) ou évolution de Crikzik (Niv. 10)." },
+      39:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes, Côte Lazuli." },
+      40:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes - Baron, Côte Lazuli) ou évolution de Mustébouée (Niv. 26)." },
+      41:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Arbres secoués dans toutes les régions (Capes Plante, Sable, Déchet)." },
+      42:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (arbres secoués) ou évolution d'un Cheniti femelle (Niv. 20)." },
+      43:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (arbres secoués) ou évolution d'un Cheniti mâle (Niv. 20)." },
+      44:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : dans toutes les régions et minerais secoués." },
+      45:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (toutes régions) ou évolution de Racaillou (Niv. 25)." },
+      46:  { zone: "Contrefort Couronné", obtain: "Sauvage (Contrefort Couronné, Distorsions) ou évolution de Gravalanch (Fil de Liaison)." },
+      47:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes, Côte Lazuli, Contrefort Couronné." },
+      48:  { zone: "Évolution uniquement", obtain: "Évolution de Cerfrousse : utiliser Sprint Bouclier en Style Rapide 20 fois." },
+      49:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes (Plateau Cerfrousse), Terres Immaculées." },
+      50:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes - Baron fixe) ou évolution de Goinfrex (Bonheur)." },
+      51:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes, Marais Carmin, Contrefort Couronné." },
+      52:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes - Baron, Marais Carmin) ou évolution de Paras (Niv. 24)." },
+      53:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes (Plaine de l'Est), Marais Carmin." },
+      54:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes, Marais Carmin) ou évolution de Pichu (Bonheur)." },
+      55:  { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin - Baron) ou évolution de Pikachu (Pierre Foudre)." },
+      56:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes (Colline Ambition), Terres Immaculées." },
+      57:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes, Terres Immaculées) ou évolution d'Abra (Niv. 16)." },
+      58:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes - Baron fixe) ou évolution de Kadabra (Fil de Liaison)." },
+      59:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes (Île Rosa Rugosa)." },
+      60:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes) ou évolution d'Ouisticram (Niv. 14)." },
+      61:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes - Baron fixe) ou évolution de Chimpenfeu (Niv. 36)." },
+      62:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes, Terres Immaculées." },
+      63:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes - Baron fixe, Terres Immaculées) ou évolution de Laporeille (Bonheur)." },
+      64:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Arbres secoués (Plaines Obsidiennes, Marais Carmin, Contrefort Couronné)." },
+      65:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (arbres secoués) ou évolution de Ceribou (Niv. 25)." },
+      66:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes, Marais Carmin, Côte Lazuli." },
+      67:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes - Baron, Marais Carmin, Côte Lazuli) ou évolution (Niv. 33)." },
+      68:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes (Île Rosa Rugosa, arbres), Marais Carmin, Côte Lazuli." },
+      69:  { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin - Baron fixe) ou évolution d'un Apitrini femelle (Niv. 21)." },
+      70:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes (Arène du Grand Arbre), Contrefort Couronné." },
+      71:  { zone: "Évolution uniquement", obtain: "Évolution d'Insécateur : utiliser l'objet Obsidienne Noire. Attaque signature : Hache de Pierre." },
+      72:  { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution d'Insécateur (Peau Métal) ou Distorsion Spatio-Temporelle (Terres Immaculées)." },
+      73:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes (Arbres de la Forêt Lointaine)." },
+      74:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes (Plateau Cerfrousse)." },
+      75:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes) ou évolution de Mime Jr. (apprendre Copie)." },
+      76:  { zone: "Côte Lazuli", obtain: "Sauvage : Côte Lazuli (Forêt Embrumée, arbres), Terres Immaculées." },
+      77:  { zone: "Côte Lazuli", obtain: "Sauvage (Côte Lazuli - Baron fixe) ou évolution de Capumain (apprendre Coup Double)." },
+      78:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : dans presque tous les plans d'eau de Hisui." },
+      79:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes - Baron & volant, Côte Lazuli) ou évolution (Niv. 20)." },
+      80:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes (Mer Rose), Côte Lazuli (Mer Bleue)." },
+      81:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes, Côte Lazuli) ou évolution de Sancoki (Niv. 30)." },
+      82:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes (Mer), Côte Lazuli, Terres Immaculées." },
+      83:  { zone: "Évolution uniquement", obtain: "Évolution de Qwilfish de Hisui : utiliser Multitoxik en Style Puissant 20 fois." },
+      84:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes, Côte Lazuli, Terres Immaculées." },
+      85:  { zone: "Côte Lazuli", obtain: "Sauvage (Côte Lazuli, Terres Immaculées) ou évolution de Ptiravi (Pierre Ovale de jour)." },
+      86:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes - Baron fixe) ou évolution de Leveinard (Bonheur)." },
+      87:  { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin (Prairie Dorée)." },
+      88:  { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin) ou évolution de Rozbouton (Bonheur de jour)." },
+      89:  { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin - Baron) ou évolution de Rosélia (Pierre Éclat)." },
+      90:  { zone: "Côte Lazuli", obtain: "Sauvage : Côte Lazuli (Crique Ginkgo)." },
+      91:  { zone: "Côte Lazuli", obtain: "Sauvage (Côte Lazuli - Baron fixe) ou évolution de Rapion (Niv. 40)." },
+      92:  { zone: "Côte Lazuli", obtain: "Sauvage : Côte Lazuli (Cap Voile)." },
+      93:  { zone: "Évolution uniquement", obtain: "Évolution de Caninos de Hisui (Pierre Feu)." },
+      94:  { zone: "Contrefort Couronné", obtain: "Sauvage : Contrefort Couronné (Coteau Origine)." },
+      95:  { zone: "Contrefort Couronné", obtain: "Sauvage (Contrefort Couronné - Baron fixe) ou évolution de Scorplane (Croc Rasoir de nuit)." },
+      96:  { zone: "Plaines Obsidiennes", obtain: "Sauvage : de nuit dans toutes les régions." },
+      97:  { zone: "Plaines Obsidiennes", obtain: "Sauvage (de nuit dans toutes les régions) ou évolution de Baudrive (Niv. 28)." },
+      98:  { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin (Brume Écarlate), Côte Lazuli." },
+      99:  { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin - Baron, Côte Lazuli) ou évolution de Moufouette (Niv. 34)." },
+      100: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin (Arène de l'Ours), Contrefort Couronné." },
+      101: { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin, Contrefort Couronné - Baron) ou évolution de Teddiursa (Niv. 30)." },
+      102: { zone: "Évolution uniquement", obtain: "Évolution d'Ursaring : utiliser un Bloc de Tourbe lors d'une nuit de pleine lune." },
+      103: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin (Ancienne Carrière), Contrefort Couronné." },
+      104: { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin, Contrefort Couronné) ou évolution de Mucuscule (Niv. 40)." },
+      105: { zone: "Contrefort Couronné", obtain: "Sauvage (Contrefort Couronné - Baron fixe) ou évolution de Colimucus de Hisui (Niv. 50 sous la pluie)." },
+      106: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin, Contrefort Couronné, Terres Immaculées." },
+      107: { zone: "Contrefort Couronné", obtain: "Sauvage (Contrefort Couronné - Baron fixe, Distorsions) ou évolution d'Onix (Peau Métal)." },
+      108: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin, Contrefort Couronné, Terres Immaculées." },
+      109: { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin - Baron, Contrefort Couronné) ou évolution de Rhinocorne (Niv. 42)." },
+      110: { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution de Rhinoféros (Protecteur) ou Distorsion Spatio-Temporelle (Contrefort Couronné)." },
+      111: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin (Rive Vermeille), Contrefort Couronné." },
+      112: { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin, Contrefort Couronné) ou évolution de Manzaï (apprendre Copie)." },
+      113: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin (Bois des Illusions), Terres Immaculées." },
+      114: { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin - Baron, Terres Immaculées) ou évolution d'Excelangue (apprendre Roulade)." },
+      115: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin (Prairie Dorée), Côte Lazuli." },
+      116: { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin, Côte Lazuli) ou évolution de Togepi (Bonheur)." },
+      117: { zone: "Contrefort Couronné", obtain: "Sauvage (Contrefort Couronné - volant) ou évolution de Togetic (Pierre Éclat)." },
+      118: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin (Tourbière Pourpre)." },
+      119: { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin) ou évolution de Tortipouss (Niv. 18)." },
+      120: { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin - Baron fixe) ou évolution de Boskara (Niv. 32)." },
+      121: { zone: "Distorsion Spatio-Temporelle", obtain: "Sauvage : Uniquement dans les Distorsions Spatio-Temporelles (Marais Carmin)." },
+      122: { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution de Porygon (Améliorator) ou Distorsion Spatio-Temporelle (Marais Carmin)." },
+      123: { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution de Porygon2 (CD Douteux) ou Distorsion Spatio-Temporelle (Marais Carmin)." },
+      124: { zone: "Plaines Obsidiennes", obtain: "Sauvage : de nuit dans toutes les régions." },
+      125: { zone: "Plaines Obsidiennes", obtain: "Sauvage (de nuit dans toutes les régions) ou évolution de Fantominus (Niv. 25)." },
+      126: { zone: "Distorsion Spatio-Temporelle", obtain: "Sauvage (Distorsions Spatio-Temporelles) ou évolution de Spectrum (Fil de Liaison)." },
+      127: { zone: "Quête / Légendaire", obtain: "Quête annexe : Réunir les 107 flammes étranges dispersées à Hisui (apparaît ensuite au Marais Carmin)." },
+      128: { zone: "Marais Carmin", obtain: "Sauvage : de nuit (Marais Carmin, Côte Lazuli, Contrefort Couronné)." },
+      129: { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin - Baron de nuit) ou évolution de Cornèbre (Pierre Nuit)." },
+      130: { zone: "Marais Carmin", obtain: "Sauvage : 28 formes cachées à travers Hisui, puis dans les Ruines Bonville (Marais Carmin)." },
+      131: { zone: "Côte Lazuli", obtain: "Sauvage : Côte Lazuli (Plage Ginkgo)." },
+      132: { zone: "Côte Lazuli", obtain: "Sauvage (Côte Lazuli) ou évolution d'Obalie (Niv. 32)." },
+      133: { zone: "Côte Lazuli", obtain: "Sauvage (Côte Lazuli - Baron fixe) ou évolution de Phogleur (Niv. 44)." },
+      134: { zone: "Côte Lazuli", obtain: "Sauvage : Côte Lazuli (Mer)." },
+      135: { zone: "Côte Lazuli", obtain: "Sauvage (Côte Lazuli - Baron fixe) ou évolution de Rémoraid (Niv. 25)." },
+      136: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin, Côte Lazuli." },
+      137: { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin, Côte Lazuli - Baron) ou évolution de Cradopaud (Niv. 37)." },
+      138: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin (Coteau Coton), Côte Lazuli." },
+      139: { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin - Baron, Côte Lazuli) ou évolution de Saquedeneu (apprendre Pouvoir Antique)." },
+      140: { zone: "Plaines Obsidiennes", obtain: "Sauvage : Plaines Obsidiennes, Marais Carmin, Côte Lazuli." },
+      141: { zone: "Plaines Obsidiennes", obtain: "Sauvage (Plaines Obsidiennes, Marais Carmin) ou évolution de Barloche (Niv. 30)." },
+      142: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin (Fondrière)." },
+      143: { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin - Baron fixe) ou évolution d'Hippopotas (Niv. 34)." },
+      144: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin (Bois des Illusions), Côte Lazuli." },
+      145: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin (Marécage)." },
+      146: { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin) ou évolution d'Axoloto (Niv. 20)." },
+      147: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin, Contrefort Couronné." },
+      148: { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin - Baron, Contrefort Couronné) ou évolution de Yanma (apprendre Pouvoir Antique)." },
+      149: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin (Ruines Brumeuses), Terres Immaculées." },
+      150: { zone: "Marais Carmin", obtain: "Sauvage (Marais Carmin, Terres Immaculées) ou évolution de Tarsal (Niv. 20)." },
+      151: { zone: "Terres Immaculées", obtain: "Sauvage (Terres Immaculées - Baron fixe) ou évolution de Kirlia (Niv. 30)." },
+      152: { zone: "Terres Immaculées", obtain: "Sauvage (Terres Immaculées - Temple de Frimapic) ou évolution de Kirlia mâle (Pierre Aube)." },
+      153: { zone: "Terres Immaculées", obtain: "Sauvage : Terres Immaculées (Chutes Glacées)." },
+      154: { zone: "Terres Immaculées", obtain: "Sauvage (Terres Immaculées - Baron fixe) ou évolution de Riolu (Bonheur de jour)." },
+      155: { zone: "Côte Lazuli", obtain: "Sauvage : Côte Lazuli (Source Féerique)." },
+      156: { zone: "Côte Lazuli", obtain: "Sauvage (Côte Lazuli) ou évolution de Tiplouf (Niv. 16)." },
+      157: { zone: "Côte Lazuli", obtain: "Sauvage (Côte Lazuli - Baron fixe) ou évolution de Prinplouf (Niv. 36)." },
+      158: { zone: "Côte Lazuli", obtain: "Sauvage : Côte Lazuli (Île Crache-Feu), Contrefort Couronné, Terres Immaculées (Motif Blanc)." },
+      159: { zone: "Évolution uniquement", obtain: "Évolution de Bargantua Motif Blanc : subir 294 PV de dégâts de recul (Aquatacle / Damoclès) sans être K.O." },
+      160: { zone: "Côte Lazuli", obtain: "Sauvage : Côte Lazuli (Cap Voile). (Forme d'Alola via quête secondaire des Terres Immaculées)." },
+      161: { zone: "Côte Lazuli", obtain: "Sauvage (Côte Lazuli - Baron fixe) ou évolution de Goupix (Pierre Feu)." },
+      162: { zone: "Côte Lazuli", obtain: "Sauvage : Côte Lazuli (Mer)." },
+      163: { zone: "Côte Lazuli", obtain: "Sauvage (Côte Lazuli) ou évolution de Tentacool (Niv. 30)." },
+      164: { zone: "Côte Lazuli", obtain: "Sauvage : Côte Lazuli (Mer)." },
+      165: { zone: "Côte Lazuli", obtain: "Sauvage (Côte Lazuli) ou évolution d'Écayon (Niv. 31)." },
+      166: { zone: "Côte Lazuli", obtain: "Sauvage : Côte Lazuli (Île Crache-Feu)." },
+      167: { zone: "Côte Lazuli", obtain: "Sauvage (Côte Lazuli - Île Crache-Feu) ou évolution de Magby (Niv. 30)." },
+      168: { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution de Magmar (Magmariseur) ou Distorsion Spatio-Temporelle (Contrefort Couronné)." },
+      169: { zone: "Distorsion Spatio-Temporelle", obtain: "Sauvage : Uniquement dans les Distorsions Spatio-Temporelles (Côte Lazuli)." },
+      170: { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution de Magnémite (Niv. 30) ou Distorsion Spatio-Temporelle (Côte Lazuli)." },
+      171: { zone: "Contrefort Couronné", obtain: "Sauvage (Contrefort Couronné - volant) ou évolution de Magnéton (Pierre Foudre / Contrefort)." },
+      172: { zone: "Contrefort Couronné", obtain: "Sauvage : Contrefort Couronné, Terres Immaculées." },
+      173: { zone: "Contrefort Couronné", obtain: "Sauvage (Contrefort Couronné - Baron, Terres Immaculées) ou évolution d'Archéomire (Niv. 33)." },
+      174: { zone: "Contrefort Couronné", obtain: "Sauvage : Contrefort Couronné, Terres Immaculées." },
+      175: { zone: "Contrefort Couronné", obtain: "Sauvage (Contrefort Couronné, Terres Immaculées) ou évolution d'Élekid (Niv. 30)." },
+      176: { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution d'Élektek (Électriseur) ou Distorsion Spatio-Temporelle (Contrefort Couronné)." },
+      177: { zone: "Contrefort Couronné", obtain: "Sauvage : Contrefort Couronné (Grotte des Égarés), Terres Immaculées." },
+      178: { zone: "Contrefort Couronné", obtain: "Sauvage (Contrefort Couronné, Terres Immaculées) ou évolution de Griknot (Niv. 24)." },
+      179: { zone: "Terres Immaculées", obtain: "Sauvage (Terres Immaculées - Baron fixe) ou évolution de Carmache (Niv. 48)." },
+      180: { zone: "Contrefort Couronné", obtain: "Sauvage : Contrefort Couronné (Grotte des Égarés)." },
+      181: { zone: "Contrefort Couronné", obtain: "Sauvage (Contrefort Couronné - Baron fixe) ou évolution de Tarinor (Pierre Foudre / Contrefort)." },
+      182: { zone: "Contrefort Couronné", obtain: "Sauvage : Contrefort Couronné (Arène de la Lune)." },
+      183: { zone: "Évolution uniquement", obtain: "Évolution de Voltorbe de Hisui (Pierre Plante). Attaque signature : Chlorobulle." },
+      184: { zone: "Contrefort Couronné", obtain: "Sauvage : Contrefort Couronné (Arène de la Lune). Change de forme via les appareils chez Ginkgo." },
+      185: { zone: "Contrefort Couronné", obtain: "Sauvage : Contrefort Couronné, Terres Immaculées." },
+      186: { zone: "Contrefort Couronné", obtain: "Sauvage (Contrefort Couronné, Terres Immaculées) ou évolution de Korillon (Bonheur de nuit)." },
+      187: { zone: "Contrefort Couronné", obtain: "Sauvage : de nuit (Contrefort Couronné, Terres Immaculées)." },
+      188: { zone: "Contrefort Couronné", obtain: "Sauvage (Contrefort Couronné - Baron de nuit) ou évolution de Feuforêve (Pierre Nuit)." },
+      189: { zone: "Contrefort Couronné", obtain: "Sauvage : de nuit (Contrefort Couronné - Source Féerique)." },
+      190: { zone: "Contrefort Couronné", obtain: "Sauvage (Contrefort Couronné - Source Féerique) ou évolution de Mélo (Bonheur)." },
+      191: { zone: "Contrefort Couronné", obtain: "Sauvage (Contrefort Couronné - Baron fixe) ou évolution de Mélofée (Pierre Lune)." },
+      192: { zone: "Contrefort Couronné", obtain: "Sauvage : Contrefort Couronné, Terres Immaculées (Farfuret de Hisui). (Forme de Johto en Distorsion)." },
+      193: { zone: "Évolution uniquement", obtain: "Évolution de Farfuret de Hisui (Griffe Rasoir utilisée de jour). Attaque signature : Griffes Funestes." },
+      194: { zone: "Distorsion Spatio-Temporelle", obtain: "Sauvage (Distorsions des Plaines Obsidiennes) ou évolution de Farfuret de Johto (Griffe Rasoir de nuit)." },
+      195: { zone: "Terres Immaculées", obtain: "Sauvage : Terres Immaculées." },
+      196: { zone: "Terres Immaculées", obtain: "Sauvage (Terres Immaculées - Baron) ou évolution de Blizzi (Niv. 40)." },
+      197: { zone: "Terres Immaculées", obtain: "Sauvage : Terres Immaculées." },
+      198: { zone: "Terres Immaculées", obtain: "Sauvage (Terres Immaculées) ou évolution de Marcacrin (Niv. 33)." },
+      199: { zone: "Terres Immaculées", obtain: "Sauvage (Terres Immaculées - Baron fixe) ou évolution de Cochignon (apprendre Pouvoir Antique)." },
+      200: { zone: "Terres Immaculées", obtain: "Sauvage : Terres Immaculées (Arène de l'Iceberg)." },
+      201: { zone: "Terres Immaculées", obtain: "Sauvage (Terres Immaculées - Baron fixe) ou évolution de Grelaçon (Niv. 37). Attaque signature : Bise Glaciaire." },
+      202: { zone: "Terres Immaculées", obtain: "Sauvage : Terres Immaculées (Grotte de la Source)." },
+      203: { zone: "Terres Immaculées", obtain: "Sauvage (Terres Immaculées - Baron) ou évolution de Stalgamin (Niv. 42)." },
+      204: { zone: "Terres Immaculées", obtain: "Sauvage (Terres Immaculées - Baron fixe) ou évolution de Stalgamin femelle (Pierre Aube)." },
+      205: { zone: "Distorsion Spatio-Temporelle", obtain: "Sauvage : Uniquement dans les Distorsions Spatio-Temporelles (Contrefort Couronné)." },
+      206: { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution de Kranidos (Niv. 30) ou Distorsion Spatio-Temporelle (Contrefort Couronné)." },
+      207: { zone: "Distorsion Spatio-Temporelle", obtain: "Sauvage : Uniquement dans les Distorsions Spatio-Temporelles (Contrefort Couronné)." },
+      208: { zone: "Distorsion Spatio-Temporelle", obtain: "Évolution de Dinoclier (Niv. 30) ou Distorsion Spatio-Temporelle (Contrefort Couronné)." },
+      209: { zone: "Terres Immaculées", obtain: "Sauvage : Terres Immaculées (Plaine Blanche)." },
+      210: { zone: "Terres Immaculées", obtain: "Sauvage (Terres Immaculées) ou évolution de Zorua de Hisui (Niv. 30) / zones glacées." },
+      211: { zone: "Côte Lazuli", obtain: "Sauvage : Côte Lazuli (Mer Tranquille, Baie des Sérénités)." },
+      212: { zone: "Côte Lazuli", obtain: "Sauvage (Côte Lazuli - Baron fixe & Mer) ou évolution de Babimanta (avec Rémoraid dans l'équipe)." },
+      213: { zone: "Côte Lazuli", obtain: "Sauvage : de nuit (Côte Lazuli, Terres Immaculées)." },
+      214: { zone: "Côte Lazuli", obtain: "Sauvage (Côte Lazuli - de nuit) ou évolution de Skelénox (Niv. 37)." },
+      215: { zone: "Côte Lazuli", obtain: "Sauvage (Côte Lazuli - Baron fixe) ou évolution de Téraclope (Tissu Fauche)." },
+      216: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin (Arène de l'Ours)." },
+      217: { zone: "Évolution uniquement", obtain: "Évolution de Chlorobule (Pierre Soleil). Attaque signature : Danse Victoire." },
+      218: { zone: "Terres Immaculées", obtain: "Sauvage : Terres Immaculées (Landes Immaculées, sous-sols glacés)." },
+      219: { zone: "Terres Immaculées", obtain: "Sauvage (Terres Immaculées - Baron) ou évolution de Zorua de Hisui (Niv. 30). Attaque signature : Rancœur." },
+      220: { zone: "Terres Immaculées", obtain: "Sauvage : Terres Immaculées (Lac Savoir)." },
+      221: { zone: "Terres Immaculées", obtain: "Sauvage (Terres Immaculées - volant au Temple de Frimapic) ou évolution de Furaiglon (Niv. 54)." },
+      222: { zone: "Marais Carmin", obtain: "Sauvage : Marais Carmin, Côte Lazuli." },
+      223: { zone: "Côte Lazuli", obtain: "Sauvage : Côte Lazuli (Source Féerique)." },
+      224: { zone: "Côte Lazuli", obtain: "Sauvage (Côte Lazuli) ou évolution de Draby (Niv. 30)." },
+      225: { zone: "Terres Immaculées", obtain: "Sauvage (Terres Immaculées - Baron volant) ou évolution de Drackhaus (Niv. 50)." },
+      226: { zone: "Quête / Légendaire", obtain: "Légendaire (Histoire principale : Lac Savoir, Terres Immaculées)." },
+      227: { zone: "Quête / Légendaire", obtain: "Légendaire (Histoire principale : Lac Vérité, Plaines Obsidiennes)." },
+      228: { zone: "Quête / Légendaire", obtain: "Légendaire (Histoire principale : Lac Courage, Marais Carmin)." },
+      229: { zone: "Quête / Légendaire", obtain: "Légendaire (Post-game : Île Crache-Feu, Côte Lazuli)." },
+      230: { zone: "Quête / Légendaire", obtain: "Légendaire (Post-game : Temple de Frimapic, Terres Immaculées)." },
+      231: { zone: "Quête / Légendaire", obtain: "Légendaire (Post-game : Arène de la Lune, Contrefort Couronné)." },
+      232: { zone: "Quête / Légendaire", obtain: "Légendaire (Post-game : Terres Immaculées par temps de blizzard)." },
+      233: { zone: "Quête / Légendaire", obtain: "Légendaire (Post-game : Côte Lazuli par temps d'orage)." },
+      234: { zone: "Quête / Légendaire", obtain: "Légendaire (Post-game : Île Rosa Rugosa, Plaines Obsidiennes)." },
+      235: { zone: "Quête / Légendaire", obtain: "Légendaire exclusif à Hisui (Post-game : Marais Carmin après avoir capturé Boréas, Fulguris et Démétéros)." },
+      236: { zone: "Quête / Légendaire", obtain: "Légendaire (Histoire principale : Temple de Sinnoh). Forme Originelle via Orbe Adamant." },
+      237: { zone: "Quête / Légendaire", obtain: "Légendaire (Histoire principale : Temple de Sinnoh). Forme Originelle via Orbe Perlé." },
+      238: { zone: "Quête / Légendaire", obtain: "Légendaire (Post-game : Grotte Retour, Côte Lazuli). Forme Originelle via Orbe Platiné." },
+      239: { zone: "Quête / Légendaire", obtain: "Fabuleux (Post-game : Grotte du Cap Voile, Côte Lazuli, durant la quête 'La Légende des Mers')." },
+      240: { zone: "Quête / Légendaire", obtain: "Fabuleux (Post-game : Grotte du Cap Voile, Côte Lazuli, avec Babimanta, Mustébouée et Qwilpik dans l'équipe)." },
+      241: {
+        zone: "Bonus Sauvegarde",
+        isSaveBonus: true,
+        bonusBadge: "Bonus Sauvegarde DE/PS",
+        obtain: "Mission secondaire n° 93 « Le cauchemar d'une nuit sans lune » (tableau du Professeur Lavande, post-générique, sauvegarde Pokémon Diamant Étincelant / Perle Scintillante requise) → Falaise Calcaire (Contrefort Couronné, de nuit)."
+      },
+      242: {
+        zone: "Bonus Sauvegarde",
+        isSaveBonus: true,
+        bonusBadge: "Bonus Sauvegarde Épée/Bouclier",
+        obtain: "Mission secondaire n° 92 « Un remerciement fleuri » (tableau du Professeur Lavande, post-générique, sauvegarde Pokémon Épée / Bouclier requise) → Jardin Fleuri (Plaines Obsidiennes) + obtention de la Gracidée pour la Forme Céleste."
+      }
+    };
+
+    /**
+     * Surcharges sécurisées par slug PokéAPI (garantit l'exactitude quelle que soit l'ordre de numéro entre Arceus/Giratina/Phione/Manaphy/Darkrai/Shaymin)
+     */
+    const SPECIAL_SPECIES_OVERRIDES = {
+      'arceus': {
+        zone: "Quête / Légendaire",
+        obtain: "Pokémon Fabuleux ultime (Temple de Sinnoh après avoir capturé tous les Pokémon de Hisui). Change de type via les Plaques (Plaque Légende)."
+      },
+      'giratina': {
+        zone: "Quête / Légendaire",
+        obtain: "Légendaire (Post-game : Grotte Retour, Côte Lazuli). Forme Originelle via Orbe Platiné."
+      },
+      'phione': {
+        zone: "Quête / Légendaire",
+        obtain: "Fabuleux (Post-game : Grotte du Cap Voile, Côte Lazuli, durant la quête 'La Légende des Mers')."
+      },
+      'manaphy': {
+        zone: "Quête / Légendaire",
+        obtain: "Fabuleux (Post-game : Grotte du Cap Voile, Côte Lazuli, en ayant Babimanta, Mustébouée et Qwilpik dans l'équipe)."
+      },
+      'darkrai': {
+        zone: "Bonus Sauvegarde",
+        isSaveBonus: true,
+        bonusBadge: "Bonus Sauvegarde DE/PS",
+        obtain: "Mission secondaire n° 93 « Le cauchemar d'une nuit sans lune » (tableau du Professeur Lavande, post-générique, sauvegarde Pokémon Diamant Étincelant / Perle Scintillante requise) → Falaise Calcaire (Contrefort Couronné, de nuit)."
+      },
+      'shaymin': {
+        zone: "Bonus Sauvegarde",
+        isSaveBonus: true,
+        bonusBadge: "Bonus Sauvegarde Épée/Bouclier",
+        obtain: "Mission secondaire n° 92 « Un remerciement fleuri » (tableau du Professeur Lavande, post-générique, sauvegarde Pokémon Épée / Bouclier requise) → Jardin Fleuri (Plaines Obsidiennes) + obtention de la Gracidée pour la Forme Céleste."
+      }
+    };
+
+    /**
+     * Génération automatique des atouts stratégiques à partir des vraies statistiques et types officiels
+     */
+    function buildStrategicStrengths(name, types, stats, defenses) {
+      const { hp, atk, def, spa, spd, spe, bst } = stats;
+      const highlights = [];
+
+      if (bst >= 600) {
+        highlights.push(`Puissance légendaire (BST ${bst})`);
+      } else if (bst >= 500) {
+        highlights.push(`Statistiques très solides (BST ${bst})`);
+      }
+
+      if (atk >= 115 && spa >= 115) {
+        highlights.push(`Attaquant mixte redoutable (${atk} Atk / ${spa} Atq. Spé)`);
+      } else if (atk >= 115) {
+        highlights.push(`Frappeur physique d'élite (${atk} Atk)`);
+      } else if (spa >= 115) {
+        highlights.push(`Artilleur spécial dévastateur (${spa} Atq. Spé)`);
+      } else if (atk >= 95 && atk > spa + 15) {
+        highlights.push(`Bon attaquant physique (${atk} Atk)`);
+      } else if (spa >= 95 && spa > atk + 15) {
+        highlights.push(`Bon attaquant spécial (${spa} Atq. Spé)`);
+      }
+
+      if (spe >= 110) {
+        highlights.push(`Vitesse fulgurante (${spe} Vit) idéale en Style Rapide`);
+      } else if (spe >= 95) {
+        highlights.push(`Très rapide (${spe} Vit)`);
+      }
+
+      if (hp >= 120) {
+        highlights.push(`Réserve de PV massive (${hp} PV)`);
+      }
+      if (def >= 120 && spd >= 120) {
+        highlights.push(`Forteresse défensive mixte (${def} Déf / ${spd} Déf. Spé)`);
+      } else if (def >= 115) {
+        highlights.push(`Mur physique très résistant (${def} Déf)`);
+      } else if (spd >= 115) {
+        highlights.push(`Éponge spéciale remarquable (${spd} Déf. Spé)`);
+      }
+
+      const totalWeaknesses = defenses.weak4x.length + defenses.weak2x.length;
+      const totalResists = defenses.resistHalf.length + defenses.resistQuarter.length + defenses.immune.length;
+
+      if (totalWeaknesses === 1 && defenses.weak4x.length === 0) {
+        highlights.push(`Une seule faiblesse (${defenses.weak2x[0]})`);
+      } else if (defenses.immune.length >= 2) {
+        highlights.push(`${defenses.immune.length} immunités (${defenses.immune.join(', ')})`);
+      } else if (totalResists >= 8) {
+        highlights.push(`Profil défensif exceptionnel (${totalResists} résistances/immunités)`);
+      }
+
+      if (highlights.length === 0) {
+        if (bst < 360) {
+          highlights.push(`Pokémon de base (${types.join('/')}) idéal pour démarrer l'exploration et évoluer.`);
+        } else {
+          highlights.push(`Profil équilibré de type ${types.join('/')} (BST ${bst}) polyvalent sur le terrain.`);
+        }
+      }
+
+      return highlights.join(' • ') + '.';
+    }
+
+    /**
+     * État de l'application, cache localStorage versionné (v3_242) et conservation de la progression
+     */
+    const CAUGHT_STORAGE_KEY = 'hisui_pokedex_caught_v2';
+    const API_CACHE_STORAGE_KEY = 'hisui_pokedex_v3_242';
+    let caughtSet = new Set();
+    let FINAL_POKEDEX = [];
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(CAUGHT_STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) {
+        caughtSet = new Set(saved);
+      }
+    } catch (e) {
+      caughtSet = new Set();
+    }
+
+    function saveCaughtState() {
+      try {
+        localStorage.setItem(CAUGHT_STORAGE_KEY, JSON.stringify([...caughtSet]));
+      } catch (e) {}
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const count = caughtSet.size;
+      const total = FINAL_POKEDEX.length || 242;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById('caught-count').textContent = count;
+      document.getElementById('progress-percent').textContent = `${pct}%`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    const FALLBACK_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="60" r="46" fill="#18202c" stroke="#d4a853" stroke-width="4"/>
+        <path d="M14 60h34m24 0h34" stroke="#94a3b8" stroke-width="5"/>
+        <circle cx="60" cy="60" r="12" fill="#0d1117" stroke="#94a3b8" stroke-width="5"/>
+        <circle cx="60" cy="60" r="5" fill="#c94a3d"/>
+      </svg>
+    `);
+
+    /**
+     * Calcul dynamique des faiblesses, résistances et immunités selon le(s) type(s)
+     */
+    function calculateTypeDefenses(types) {
+      const allTypes = Object.keys(TYPE_CHART);
+      const multipliers = {};
+
+      allTypes.forEach(atkType => {
+        let mult = 1;
+        types.forEach(defType => {
+          const effectiveness = TYPE_CHART[atkType][defType];
+          if (effectiveness !== undefined) {
+            mult *= effectiveness;
+          }
+        });
+        multipliers[atkType] = mult;
+      });
+
+      const weak4x = [], weak2x = [], resistHalf = [], resistQuarter = [], immune = [];
+      for (const [type, mult] of Object.entries(multipliers)) {
+        if (mult === 4) weak4x.push(type);
+        else if (mult === 2) weak2x.push(type);
+        else if (mult === 0.5) resistHalf.push(type);
+        else if (mult === 0.25) resistQuarter.push(type);
+        else if (mult === 0) immune.push(type);
+      }
+
+      return { weak4x, weak2x, resistHalf, resistQuarter, immune };
+    }
+
+    /**
+     * Rendu des badges de type
+     */
+    function renderTypeBadges(types, size = 'sm') {
+      const padding = size === 'lg' ? 'px-3 py-1 text-xs' : 'px-2.5 py-0.5 text-[11px]';
+      return types.map(t => {
+        const style = TYPE_COLORS[t] || { bg: '#64748b', text: '#fff' };
+        return `<span class="inline-flex items-center font-semibold rounded-full tracking-wide shadow-xs ${padding}" style="background-color:${style.bg};color:${style.text}">${t}</span>`;
+      }).join('');
+    }
+
+    /**
+     * Initialisation du sélecteur des 18 types
+     */
+    function populateTypeFilter() {
+      const select = document.getElementById('type-filter');
+      Object.keys(TYPE_COLORS).forEach(type => {
+        const opt = document.createElement('option');
+        opt.value = type;
+        opt.textContent = type;
+        select.appendChild(opt);
+      });
+    }
+
+    /**
+     * Synchronisation officielle et mise en cache des 242 Pokémon depuis PokéAPI
+     */
+    async function loadHisuiPokedexFromAPI(forceRefresh = false) {
+      const loadingEl = document.getElementById('loading-state');
+      const loadingBar = document.getElementById('loading-bar');
+      const loadingCounter = document.getElementById('loading-counter');
+      const errorEl = document.getElementById('error-state');
+      const gridEl = document.getElementById('pokedex-grid');
+
+      errorEl.classList.add('hidden');
+
+      if (!forceRefresh) {
+        try {
+          const cachedRaw = localStorage.getItem(API_CACHE_STORAGE_KEY);
+          if (cachedRaw) {
+            const parsed = JSON.parse(cachedRaw);
+            if (Array.isArray(parsed) && parsed.length === 242) {
+              FINAL_POKEDEX = parsed;
+              loadingEl.classList.add('hidden');
+              gridEl.classList.remove('hidden');
+              updateProgressUI();
+              renderGrid();
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      loadingEl.classList.remove('hidden');
+      gridEl.classList.add('hidden');
+
+      try {
+        const dexRes = await fetch('https://pokeapi.co/api/v2/pokedex/hisui/');
+        if (!dexRes.ok) throw new Error('Erreur HTTP Pokédex Hisui');
+        const dexData = await dexRes.json();
+
+        // Récupérer toutes les 242 entrées officielles (#001 à #242, incluant Darkrai et Shaymin)
+        const allEntries = dexData.pokemon_entries
+          .filter(entry => entry.entry_number <= 242)
+          .sort((a, b) => a.entry_number - b.entry_number);
+
+        let completed = 0;
+        const results = new Array(allEntries.length);
+
+        const BATCH_SIZE = 22;
+        for (let i = 0; i < allEntries.length; i += BATCH_SIZE) {
+          const batch = allEntries.slice(i, i + BATCH_SIZE);
+          await Promise.all(batch.map(async (entry, batchIdx) => {
+            const hisuiId = entry.entry_number;
+            const speciesSlug = entry.pokemon_species.name;
+
+            const speciesRes = await fetch(entry.pokemon_species.url);
+            const speciesData = await speciesRes.json();
+
+            const frNameObj = speciesData.names.find(n => n.language.name === 'fr');
+            const enNameObj = speciesData.names.find(n => n.language.name === 'en');
+            const jaNameObj = speciesData.names.find(n => n.language.name === 'ja');
+
+            const baseFrName = frNameObj ? frNameObj.name : speciesSlug;
+            const enName = enNameObj ? enNameObj.name : speciesSlug;
+            const jaName = jaNameObj ? jaNameObj.name : '';
+
+            const frGenusObj = speciesData.genera.find(g => g.language.name === 'fr');
+            const genus = frGenusObj ? frGenusObj.genus : '';
+
+            // Description française officielle (Légendes Pokémon : Arceus prioritaire)
+            const plaFlavor = speciesData.flavor_text_entries.find(
+              f => f.language.name === 'fr' && f.version.name === 'legends-arceus'
+            );
+            const anyFrFlavor = [...speciesData.flavor_text_entries].reverse().find(f => f.language.name === 'fr');
+            const rawFlavor = (plaFlavor || anyFrFlavor)?.flavor_text || '';
+            const description = rawFlavor.replace(/[\n\f\r]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+            // Sélection de la variété exacte présente dans Légendes Pokémon : Arceus
+            const targetVarietyName = HISUI_SPECIAL_VARIETIES[speciesSlug] || speciesSlug;
+            const matchedVariety = speciesData.varieties.find(v => v.pokemon.name === targetVarietyName)
+              || speciesData.varieties.find(v => v.is_default)
+              || speciesData.varieties[0];
+
+            const pokeRes = await fetch(matchedVariety.pokemon.url);
+            const pokeData = await pokeRes.json();
+
+            const isHisuiForm = targetVarietyName.endsWith('-hisui');
+            const isHisuiExclusive = HISUI_EXCLUSIVE_SLUGS.has(speciesSlug);
+
+            let displayName = baseFrName;
+            if (isHisuiForm && !baseFrName.includes('de Hisui')) {
+              displayName = `${baseFrName} de Hisui`;
+            } else if (targetVarietyName === 'basculin-white-striped') {
+              displayName = `${baseFrName} (Motif Blanc)`;
+            }
+
+            // Artwork officiel haute définition
+            const artwork =
+              pokeData.sprites?.other?.['official-artwork']?.front_default ||
+              pokeData.sprites?.other?.home?.front_default ||
+              pokeData.sprites?.front_default ||
+              FALLBACK_SVG;
+
+            // Types officiels traduits en français
+            const types = pokeData.types
+              .sort((a, b) => a.slot - b.slot)
+              .map(t => API_TYPE_TO_FR[t.type.name] || t.type.name);
+
+            // Statistiques de base officielles
+            const statMap = {};
+            pokeData.stats.forEach(s => {
+              statMap[s.stat.name] = s.base_stat;
+            });
+            const stats = {
+              hp: statMap['hp'] || 0,
+              atk: statMap['attack'] || 0,
+              def: statMap['defense'] || 0,
+              spa: statMap['special-attack'] || 0,
+              spd: statMap['special-defense'] || 0,
+              spe: statMap['speed'] || 0
+            };
+            stats.bst = stats.hp + stats.atk + stats.def + stats.spa + stats.spd + stats.spe;
+
+            // Localisation, méthode d'obtention et statut Bonus Sauvegarde
+            const override = SPECIAL_SPECIES_OVERRIDES[speciesSlug];
+            const locInfo = override || HISUI_LOCATIONS_BY_ENTRY[hisuiId] || {
+              zone: "Hisui",
+              obtain: "Capturable dans la région de Hisui."
+            };
+
+            const defenses = calculateTypeDefenses(types);
+            const strength = buildStrategicStrengths(displayName, types, stats, defenses);
+
+            results[i + batchIdx] = {
+              hisuiId,
+              hisuiCode: `#${String(hisuiId).padStart(3, '0')}`,
+              speciesSlug,
+              name: displayName,
+              enName,
+              jaName,
+              genus,
+              description,
+              artwork,
+              types,
+              zone: locInfo.zone,
+              obtain: locInfo.obtain,
+              isSaveBonus: Boolean(locInfo.isSaveBonus),
+              bonusBadge: locInfo.bonusBadge || '',
+              isHisuiExclusive,
+              strength,
+              stats
+            };
+
+            completed++;
+            const pct = Math.min(100, Math.round((completed / allEntries.length) * 100));
+            loadingBar.style.width = `${pct}%`;
+            loadingCounter.textContent = `${completed} / ${allEntries.length} espèces synchronisées`;
+          }));
+        }
+
+        FINAL_POKEDEX = results.filter(Boolean);
+
+        try {
+          localStorage.setItem(API_CACHE_STORAGE_KEY, JSON.stringify(FINAL_POKEDEX));
+        } catch (e) {}
+
+        loadingEl.classList.add('hidden');
+        gridEl.classList.remove('hidden');
+        updateProgressUI();
+        renderGrid();
+      } catch (err) {
+        loadingEl.classList.add('hidden');
+        errorEl.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Filtrage, tri et rendu de la grille principale
+     */
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('clear-search');
+    const typeFilter = document.getElementById('type-filter');
+    const zoneFilter = document.getElementById('zone-filter');
+    const statusFilter = document.getElementById('status-filter');
+    const sortSelect = document.getElementById('sort-select');
+    const gridEl = document.getElementById('pokedex-grid');
+    const emptyStateEl = document.getElementById('empty-state');
+    const resultsCountEl = document.getElementById('results-count');
+
+    function normalizeStr(str) {
+      return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function renderGrid() {
+      if (!FINAL_POKEDEX.length) return;
+
+      const rawQuery = searchInput.value.trim();
+      const query = normalizeStr(rawQuery);
+      const selectedType = typeFilter.value;
+      const selectedZone = zoneFilter.value;
+      const selectedStatus = statusFilter.value;
+      const sortBy = sortSelect.value;
+
+      clearSearchBtn.classList.toggle('hidden', rawQuery.length === 0);
+
+      let filtered = FINAL_POKEDEX.filter(p => {
+        const isCaught = caughtSet.has(p.hisuiId);
+        if (selectedStatus === 'caught' && !isCaught) return false;
+        if (selectedStatus === 'missing' && isCaught) return false;
+
+        if (selectedType !== 'all' && !p.types.includes(selectedType)) return false;
+
+        if (selectedZone !== 'all') {
+          if (selectedZone === 'Bonus Sauvegarde') {
+            if (!p.isSaveBonus) return false;
+          } else if (selectedZone === 'Formes de Hisui') {
+            if (!p.isHisuiExclusive) return false;
+          } else if (p.zone !== selectedZone) {
+            return false;
+          }
+        }
+
+        if (query) {
+          const matchName = normalizeStr(p.name).includes(query) || normalizeStr(p.enName).includes(query);
+          const matchCode = p.hisuiCode.toLowerCase().includes(query) || String(p.hisuiId) === rawQuery.replace(/^0+/, '');
+          const matchStrength = normalizeStr(p.strength).includes(query);
+          const matchObtain = normalizeStr(p.obtain).includes(query);
+          if (!matchName && !matchCode && !matchStrength && !matchObtain) return false;
+        }
+
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === 'name') return a.name.localeCompare(b.name, 'fr');
+        if (sortBy === 'bst') return b.stats.bst - a.stats.bst || a.hisuiId - b.hisuiId;
+        if (sortBy === 'atk') return b.stats.atk - a.stats.atk || a.hisuiId - b.hisuiId;
+        if (sortBy === 'spa') return b.stats.spa - a.stats.spa || a.hisuiId - b.hisuiId;
+        if (sortBy === 'spe') return b.stats.spe - a.stats.spe || a.hisuiId - b.hisuiId;
+        return a.hisuiId - b.hisuiId;
+      });
+
+      resultsCountEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = '';
+        gridEl.classList.add('hidden');
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      gridEl.classList.remove('hidden');
+
+      const fragment = document.createDocumentFragment();
+
+      filtered.forEach(p => {
+        const isCaught = caughtSet.has(p.hisuiId);
+        const typeTint = TYPE_COLORS[p.types[0]]?.tint || 'rgba(212, 168, 83, 0.1)';
+
+        // Bordure spéciale dorée/violette pour Darkrai (#241) & Shaymin (#242)
+        let cardBorderClass = 'border-slate-700/80';
+        if (p.isSaveBonus) {
+          cardBorderClass = 'border-purple-500/70 ring-1 ring-hisui-gold/30';
+        } else if (isCaught) {
+          cardBorderClass = 'border-emerald-500/70 ring-1 ring-emerald-500/20';
+        }
+
+        const card = document.createElement('article');
+        card.className = `hisui-card bg-slatehisui-900 rounded-2xl border ${cardBorderClass} overflow-hidden flex flex-col justify-between cursor-pointer relative group shadow-md`;
+        card.setAttribute('data-id', p.hisuiId);
+
+        card.innerHTML = `
+          <div>
+            <!-- Bandeau supérieur carte -->
+            <div class="px-3.5 pt-3 pb-2 flex items-center justify-between border-b border-slate-800" style="background: linear-gradient(135deg, ${typeTint} 0%, rgba(19, 25, 34, 0.95) 100%);">
+              <div class="flex items-center gap-1.5">
+                <span class="font-hisui text-xs font-bold tracking-wider text-hisui-goldlight bg-slatehisui-950/90 px-2 py-0.5 rounded-md border border-slate-700">
+                  ${p.hisuiCode}
+                </span>
+                ${p.isSaveBonus ? `
+                  <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-gradient-to-r from-purple-600/90 to-amber-600/90 text-white border border-amber-300/40 shadow-xs" title="Bonus Sauvegarde Switch">
+                    ★ Bonus
+                  </span>
+                ` : ''}
+              </div>
+              <button type="button" class="catch-toggle-btn flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition border ${
+                isCaught
+                  ? 'bg-emerald-600 text-white border-emerald-500 shadow-xs'
+                  : 'bg-slatehisui-950/90 text-slate-300 border-slate-700 hover:border-hisui-gold hover:text-hisui-goldlight'
+              }" data-catch-id="${p.hisuiId}" title="${isCaught ? 'Marqué comme attrapé' : 'Marquer comme attrapé'}">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isCaught ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M3 12h6m6 0h6"/>
+                  <circle cx="12" cy="12" r="2.5"/>
+                </svg>
+                <span>${isCaught ? 'Attrapé' : 'Capturer'}</span>
+              </button>
+            </div>
+
+            <!-- Illustration officielle HD -->
+            <div class="relative pt-3 pb-1 px-4 flex justify-center items-center bg-gradient-to-b from-slate-800/35 to-transparent">
+              <img src="${p.artwork}" alt="${p.name}" loading="lazy"
+                   onerror="this.onerror=null;this.src='${FALLBACK_SVG}';"
+                   class="w-28 h-28 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform duration-200">
+            </div>
+
+            <!-- Nom officiel français & Types -->
+            <div class="px-4 text-center">
+              <h2 class="font-hisui font-bold text-base text-amber-50 group-hover:text-hisui-goldlight transition-colors line-clamp-1">
+                ${p.name}
+              </h2>
+              <div class="flex items-center justify-center gap-1.5 mt-1.5 flex-wrap">
+                ${renderTypeBadges(p.types)}
+              </div>
+            </div>
+
+            <!-- Résumé des atouts stratégiques -->
+            <div class="px-4 mt-3">
+              <p class="text-xs text-slate-300 leading-relaxed line-clamp-2 bg-slatehisui-950/75 p-2.5 rounded-xl border border-slate-800">
+                ${p.strength}
+              </p>
+            </div>
+          </div>
+
+          <!-- Pied de carte : Zone / Bonus & Total Stats -->
+          <div class="px-4 py-2.5 mt-3 bg-slatehisui-850/90 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-300">
+            <span class="truncate max-w-[68%] font-medium flex items-center gap-1.5 ${p.isSaveBonus ? 'text-purple-300 font-semibold' : ''}" title="${p.isSaveBonus ? p.bonusBadge : p.zone}">
+              <svg class="w-3.5 h-3.5 ${p.isSaveBonus ? 'text-hisui-goldlight' : 'text-hisui-cyan'} shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span class="truncate">${p.isSaveBonus ? p.bonusBadge : p.zone}</span>
+            </span>
+            <span class="font-bold text-hisui-goldlight bg-slatehisui-950 px-2 py-0.5 rounded-md border border-slate-800" title="Total des statistiques de base">
+              BST ${p.stats.bst}
+            </span>
+          </div>
+        `;
+
+        fragment.appendChild(card);
+      });
+
+      gridEl.innerHTML = '';
+      gridEl.appendChild(fragment);
+    }
+
+    /**
+     * Ouverture de la modale détaillée d'un Pokémon
+     */
+    const modalEl = document.getElementById('pokemon-modal');
+    const modalContentEl = document.getElementById('modal-content');
+
+    function openPokemonModal(hisuiId) {
+      const p = FINAL_POKEDEX.find(item => item.hisuiId === hisuiId);
+      if (!p) return;
+
+      const isCaught = caughtSet.has(p.hisuiId);
+      const typeTint = TYPE_COLORS[p.types[0]]?.tint || 'rgba(212, 168, 83, 0.14)';
+      const defenses = calculateTypeDefenses(p.types);
+
+      const statRows = [
+        { label: 'PV', val: p.stats.hp, color: '#22c55e' },
+        { label: 'Attaque', val: p.stats.atk, color: '#ef4444' },
+        { label: 'Défense', val: p.stats.def, color: '#f97316' },
+        { label: 'Atq. Spé.', val: p.stats.spa, color: '#38bdf8' },
+        { label: 'Déf. Spé.', val: p.stats.spd, color: '#a855f7' },
+        { label: 'Vitesse', val: p.stats.spe, color: '#eab308' }
+      ];
+
+      const renderAffinityGroup = (title, list, badgeClass) => {
+        if (!list.length) return '';
+        return `
+          <div class="mb-2.5 last:mb-0">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">${title}</span>
+            <div class="flex flex-wrap gap-1.5">
+              ${list.map(t => {
+                const c = TYPE_COLORS[t];
+                return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold shadow-xs" style="background-color:${c.bg};color:${c.text}">${t} <span class="opacity-85 text-[10px]">${badgeClass}</span></span>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      };
+
+      modalContentEl.innerHTML = `
+        <!-- En-tête Modale -->
+        <div class="px-5 sm:px-6 py-4 border-b border-slate-700/80 flex items-center justify-between" style="background: linear-gradient(135deg, ${typeTint} 0%, #131922 100%);">
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="font-hisui text-sm font-bold bg-slatehisui-950 text-hisui-goldlight border border-hisui-gold/40 px-2.5 py-1 rounded-lg">
+              ${p.hisuiCode}
+            </span>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="font-hisui text-xl sm:text-2xl font-bold text-amber-50 leading-tight">${p.name}</h2>
+                ${p.isSaveBonus ? `
+                  <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gradient-to-r from-purple-600 to-amber-600 text-white border border-amber-300/50 shadow">
+                    ★ ${p.bonusBadge}
+                  </span>
+                ` : ''}
+              </div>
+              <p class="text-xs text-slate-400 font-medium mt-0.5">
+                ${p.genus ? `${p.genus} • ` : ''}${p.enName}${p.jaName ? ` / ${p.jaName}` : ''}
+              </p>
+            </div>
+          </div>
+          <button id="close-modal-btn" class="p-2 rounded-xl bg-slatehisui-950/90 hover:bg-hisui-red text-slate-200 hover:text-white border border-slate-700 transition" aria-label="Fermer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Corps de la Modale -->
+        <div class="p-5 sm:p-6 max-h-[82vh] overflow-y-auto space-y-5">
+          
+          <!-- Haut : Image + Infos principales -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-5 flex flex-col items-center justify-center bg-slatehisui-950 rounded-2xl p-4 border border-slate-800 shadow-inner">
+              <img src="${p.artwork}" alt="${p.name}"
+                   onerror="this.onerror=null;this.src='${FALLBACK_SVG}';"
+                   class="w-40 h-40 sm:w-44 sm:h-44 object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)]">
+              <div class="flex items-center gap-2 mt-3">
+                ${renderTypeBadges(p.types, 'lg')}
+              </div>
+              <button type="button" id="modal-catch-btn" data-catch-id="${p.hisuiId}"
+                class="mt-4 w-full py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition border ${
+                  isCaught
+                    ? 'bg-emerald-600 text-white border-emerald-500 hover:bg-emerald-700'
+                    : 'bg-hisui-gold text-slatehisui-950 border-hisui-gold hover:bg-hisui-goldlight'
+                }">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isCaught ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M3 12h6m6 0h6"/>
+                  <circle cx="12" cy="12" r="2.5"/>
+                </svg>
+                <span>${isCaught ? 'Attrapé dans mon Pokédex' : 'Marquer comme attrapé'}</span>
+              </button>
+            </div>
+
+            <div class="md:col-span-7 space-y-3">
+              ${p.description ? `
+              <!-- Note officielle du Pokédex -->
+              <div class="bg-slatehisui-850 rounded-2xl p-3.5 border border-slate-700/80 italic text-xs sm:text-sm text-slate-200 leading-relaxed">
+                « ${p.description} »
+              </div>
+              ` : ''}
+
+              <!-- Atouts & Rôle stratégique -->
+              <div class="bg-slatehisui-950/90 rounded-2xl p-4 border border-slate-800">
+                <h3 class="font-hisui text-xs font-bold uppercase tracking-wider text-hisui-goldlight flex items-center gap-1.5 mb-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                  Atouts &amp; Profil en Combat
+                </h3>
+                <p class="text-sm text-slate-200 leading-relaxed">
+                  ${p.strength}
+                </p>
+              </div>
+
+              <!-- Localisation & Obtention -->
+              <div class="bg-slatehisui-950/90 rounded-2xl p-4 border ${p.isSaveBonus ? 'border-purple-500/60' : 'border-slate-800'}">
+                <h3 class="font-hisui text-xs font-bold uppercase tracking-wider ${p.isSaveBonus ? 'text-purple-300' : 'text-hisui-cyan'} flex items-center gap-1.5 mb-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  ${p.isSaveBonus ? 'Condition Bonus Sauvegarde & Capture' : 'Localisation & Méthode d\'Obtention'}
+                </h3>
+                <div class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-md ${p.isSaveBonus ? 'bg-purple-500/20 text-purple-200 border border-purple-400/30' : 'bg-hisui-cyan/15 text-hisui-cyan border border-hisui-cyan/30'} mb-2">
+                  ${p.isSaveBonus ? p.bonusBadge : `Zone principale : ${p.zone}`}
+                </div>
+                <p class="text-sm text-slate-200 leading-relaxed">
+                  ${p.obtain}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bas : Statistiques de base + Sensibilités aux types -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+            <!-- Statistiques -->
+            <div class="md:col-span-6 bg-slatehisui-950/90 rounded-2xl p-4 border border-slate-800">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-hisui text-xs font-bold uppercase tracking-wider text-amber-50">Statistiques de Base</h3>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slatehisui-800 text-hisui-goldlight border border-slate-700">Total : ${p.stats.bst}</span>
+              </div>
+              <div class="space-y-2.5">
+                ${statRows.map(s => {
+                  const pct = Math.min(100, Math.round((s.val / 255) * 100));
+                  return `
+                    <div class="grid grid-cols-12 items-center gap-2 text-xs">
+                      <span class="col-span-3 font-semibold text-slate-300">${s.label}</span>
+                      <span class="col-span-2 font-bold text-right text-slate-100">${s.val}</span>
+                      <div class="col-span-7 h-2.5 bg-slatehisui-900 rounded-full overflow-hidden border border-slate-800">
+                        <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background-color:${s.color}"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Affinités défensives -->
+            <div class="md:col-span-6 bg-slatehisui-950/90 rounded-2xl p-4 border border-slate-800">
+              <h3 class="font-hisui text-xs font-bold uppercase tracking-wider text-amber-50 mb-3">Sensibilités Défensives</h3>
+              ${renderAffinityGroup('Très vulnérable (×4)', defenses.weak4x, '×4')}
+              ${renderAffinityGroup('Faiblesses (×2)', defenses.weak2x, '×2')}
+              ${renderAffinityGroup('Résistances (×½)', defenses.resistHalf, '×½')}
+              ${renderAffinityGroup('Double résistance (×¼)', defenses.resistQuarter, '×¼')}
+              ${renderAffinityGroup('Immunités (×0)', defenses.immune, '×0')}
+            </div>
+          </div>
+
+        </div>
+      `;
+
+      modalEl.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      document.getElementById('close-modal-btn').addEventListener('click', closePokemonModal);
+      document.getElementById('modal-catch-btn').addEventListener('click', () => {
+        toggleCaughtStatus(p.hisuiId);
+        openPokemonModal(p.hisuiId);
+      });
+    }
+
+    function closePokemonModal() {
+      modalEl.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function toggleCaughtStatus(id) {
+      if (caughtSet.has(id)) {
+        caughtSet.delete(id);
+      } else {
+        caughtSet.add(id);
+      }
+      saveCaughtState();
+      renderGrid();
+    }
+
+    /**
+     * Gestionnaires d'événements globaux
+     */
+    gridEl.addEventListener('click', (e) => {
+      const catchBtn = e.target.closest('.catch-toggle-btn');
+      if (catchBtn) {
+        e.stopPropagation();
+        const id = Number(catchBtn.getAttribute('data-catch-id'));
+        toggleCaughtStatus(id);
+        return;
+      }
+
+      const card = e.target.closest('article[data-id]');
+      if (card) {
+        const id = Number(card.getAttribute('data-id'));
+        openPokemonModal(id);
+      }
+    });
+
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) closePokemonModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!modalEl.classList.contains('hidden')) closePokemonModal();
+        document.getElementById('confirm-modal').classList.add('hidden');
+      }
+    });
+
+    searchInput.addEventListener('input', renderGrid);
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      renderGrid();
+      searchInput.focus();
+    });
+    typeFilter.addEventListener('change', renderGrid);
+    zoneFilter.addEventListener('change', renderGrid);
+    statusFilter.addEventListener('change', renderGrid);
+    sortSelect.addEventListener('change', renderGrid);
+
+    function resetAllFilters() {
+      searchInput.value = '';
+      typeFilter.value = 'all';
+      zoneFilter.value = 'all';
+      statusFilter.value = 'all';
+      sortSelect.value = 'hisui';
+      renderGrid();
+    }
+
+    document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
+    document.getElementById('empty-reset-btn').addEventListener('click', resetAllFilters);
+    document.getElementById('retry-fetch-btn').addEventListener('click', () => loadHisuiPokedexFromAPI(true));
+    document.getElementById('refresh-cache-btn').addEventListener('click', () => loadHisuiPokedexFromAPI(true));
+
+    // Modale de confirmation pour réinitialiser la progression
+    const confirmModal = document.getElementById('confirm-modal');
+    document.getElementById('reset-progress-btn').addEventListener('click', () => {
+      if (caughtSet.size === 0) return;
+      confirmModal.classList.remove('hidden');
+    });
+    document.getElementById('cancel-confirm-btn').addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+    });
+    document.getElementById('accept-confirm-btn').addEventListener('click', () => {
+      caughtSet.clear();
+      saveCaughtState();
+      renderGrid();
+      confirmModal.classList.add('hidden');
+    });
+
+    // Initialisation au chargement
+    populateTypeFilter();
+    updateProgressUI();
+    loadHisuiPokedexFromAPI(false);
+  </script>
+</body>
+</html>
